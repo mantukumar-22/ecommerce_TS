@@ -1,8 +1,9 @@
 
 import { myCache } from "../app.js";
+import { TryCatch } from "../middlewares/error.js";
 import { Order } from "../models/order.js";
 import { Product } from "../models/product.js";
-import type { InvalideteCachProps } from "../types/type.js";
+import type { InvalideteCachProps, OrderItemType } from "../types/type.js";
 
 
 export const invalidateCache = async ({
@@ -64,17 +65,29 @@ export const invalidateCache = async ({
 };
 
 
-export const reduceStock = async ( orderItems : OrderItemType[]) => {
-    for(let i = 0; i < orderItems.length; i++){
-        const order = orderItems[i];
-        const product = await Product.findById(order.productId);
-        if(!product) {
-            throw new Error("product not founds");
+
+export const reduceStock = async (orders: OrderItemType[]) => {
+    for (let i = 0; i < orders.length; i++) {
+        const OrderItemType = orders[i];
+
+        const product = await Product.findById(OrderItemType.productId);
+
+        if (!product) {
+            throw new Error("Product not found");
         }
 
-        product.stock -= order.quantity;
+        product.stock -= OrderItemType.quantity;
 
         await product.save();
-
     }
-};
+}
+
+export const calculatePercentage = (thisMonth : number, lastMonth : number) => {
+
+    if(lastMonth === 0){
+        return thisMonth * 100;
+    }
+    const percent = ((thisMonth - lastMonth) / lastMonth) * 100;
+
+    return percent.toFixed(0)
+}

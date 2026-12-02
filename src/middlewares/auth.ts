@@ -3,7 +3,7 @@ import ErrorHandler from "../utils/utility-class.js";
 import { TryCatch } from "./error.js";
 
 
-export const adminOnly = TryCatch(async (req, res, next) => {
+export const adminOnly = TryCatch (async (req, res, next) => {
 
     const { id } = req.query;
     if(!id) {

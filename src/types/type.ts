@@ -72,7 +72,6 @@ export type shoppingInfoType = {
 export interface NewOrderRequestBody {
   shoppingInfo : shoppingInfoType;
   user : string;
-  id : string;
   subtotal : number;
   tax : number;
   shoppingCharges : number;

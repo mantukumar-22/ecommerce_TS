@@ -11,6 +11,8 @@ import morgan  from 'morgan';
 import userRoutes from './routes/user.route.js'
 import productRoute from './routes/product.route.js'
 import orderRoute from './routes/order.route.js'
+import paymentRoute from './routes/payment.route.js'
+import statsRoute from './routes/stats.route.js'
 
 
 const app = express();
@@ -22,7 +24,7 @@ config({
 // console.log(process.env.PORT)
 
 const port = process.env.PORT || 4000;
-const mongoURI = process.env.MONGO_URI || "";
+const mongoURI = process.env.MONGO_URI!;
 
 connectDB(mongoURI);
 
@@ -36,7 +38,9 @@ app.use(errorMiddleware);
 // using routes
 app.use("/api/v1/user", userRoutes);
 app.use('/api/v2/product', productRoute);
-app.use('/api/v3/order', orderRoute)
+app.use('/api/v3/order', orderRoute);
+app.use('/api/v4/payment', paymentRoute);
+app.use('/api/v5/stats', statsRoute);
 
 app.use('/upload', express.static('upload'));
 

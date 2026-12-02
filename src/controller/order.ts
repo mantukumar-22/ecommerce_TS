@@ -7,50 +7,66 @@ import { invalidateCache, reduceStock } from "../utils/features.js";
 import ErrorHandler from "../utils/utility-class.js";
 import { myCache } from "../app.js";
 
+export const newOrder = TryCatch(
+    async (
+        req: Request<{}, {}, NewOrderRequestBody>,
+        res,
+        next
+    ) => {
+        const {
+            shoppingInfo,
+            user,
+            subtotal,
+            tax,
+            orderItems,
+            total,
+            discount,
+            shoppingCharges
+        } = req.body;
 
+        if (
+            !shoppingInfo ||
+            !user ||
+            subtotal === undefined ||
+            tax === undefined ||
+            !orderItems ||
+            total === undefined
+        ) {
+            return next(
+                new ErrorHandler("Please Enter all fields", 400)
+            );
+        }
 
-export const newOrder = TryCatch(async (req : Request<{}, {}, NewOrderRequestBody>, res, next) => {
-    const { shoppingInfo, user, subtotal, tax, orderItems, total,discount,shoppingCharges} = req.body;
+        // Create order and store it
+        const order = await Order.create({
+            shoppingInfo,
+            user,
+            subtotal,
+            tax,
+            orderItems,
+            total,
+            shoppingCharges,
+            discount
+        });
 
-    if (
-        !shoppingInfo ||
-        !user ||
-        !subtotal ||
-        !tax ||
-        !orderItems ||
-        !total
-    ) {
-        return next(new ErrorHandler("Please Enter all fields", 400));
+        // Reduce product stock
+        await reduceStock(orderItems);
+
+        // Clear cache
+        await invalidateCache({
+            product: true,
+            order: true,
+            admin: true,
+            userId: user,
+            // orderId: [String(order._id)]
+        });
+
+        return res.status(201).json({
+            success: true,
+            message: "Order Placed Successfully"
+        });
     }
-
-    await Order.create({
-        shoppingInfo, 
-        user, 
-        subtotal, 
-        tax, 
-        orderItems, 
-        total,
-        shoppingCharges,
-        discount
-    })
-
-    await reduceStock(orderItems);
-
-    await invalidateCache({ 
-        product : true, 
-        order : true, 
-        admin : true, 
-        userId : user ,
-        orderId :[String(order._id)]
-    });
-
-    return res.status(201).json({ 
-        success : true,
-        message : "Order Placed Successfully"
-    })
-
-}) 
-
+);
 
 export const myOrder = TryCatch(
     async (

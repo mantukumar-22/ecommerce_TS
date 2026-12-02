@@ -1,7 +1,7 @@
 import mongoose, { Schema } from 'mongoose';
 
 const couponSchema = new mongoose.Schema({
-    coupon : {
+    code : {
         type : String,
         required : [true, "Please enter the Coupon Code"],
         unique : true

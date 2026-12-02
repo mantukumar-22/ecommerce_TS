@@ -1,4 +1,4 @@
-import { deleteProduct, getAdminProduct, getAllCategories, getLatestProduct, getSearchAllProduct, getSingleProduct, newProduct, updateProduct } from '../controller/product.Controller.js';
+import { deleteProduct, getAdminProduct, getAllCategories, getLatestProduct, getSearchAllProduct, getSingleProduct, newProduct, updateProduct } from '../controller/product.js';
 import { singleUpload } from '../middlewares/multer.js';
 import { adminOnly } from './../middlewares/auth.js';
 

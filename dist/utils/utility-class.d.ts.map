@@ -1,0 +1,1 @@
+{"version":3,"file":"utility-class.d.ts","sourceRoot":"","sources":["../../src/utils/utility-class.ts"],"names":[],"mappings":"AACA,cAAM,YAAa,SAAQ,KAAK;IACT,OAAO,EAAG,MAAM;IAAS,UAAU,EAAG,MAAM;IAA/D,YAAmB,OAAO,EAAG,MAAM,EAAS,UAAU,EAAG,MAAM,EAG9D;CACJ;eAEc,YAAY"}
